@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light"><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><title>Fundamental Analysis Guide + Toolkit (India)</title>
+<style>
+:root{color-scheme:light;--bg:#f4f5f7;--card:#fff;--tx:#172033;--mu:#5b6577;--bd:#dfe3ea;--ac:#1f4fa3;--gd:#e8f3ec;--gdt:#1b5e36;--bad:#fbeaea;--badt:#8f1f1f;--nt:#f3f1e8;--ntt:#5d4b12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:70px;scroll-behavior:smooth}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:12px 32px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header a{color:var(--mu);text-decoration:none;font-size:14px;font-weight:600}header a:hover{color:var(--ac)}header nav{display:flex;gap:22px;margin-left:auto}
+main{max-width:1240px;margin:0 auto;padding:32px}
+h1{font-size:32px;margin:0 0 8px;letter-spacing:-.5px}h2{font-size:24px;margin:56px 0 6px}
+.lead{color:var(--mu);max-width:780px;margin:0 0 20px}
+.sec{color:var(--mu);margin:0 0 18px;max-width:780px}
+.q{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0}
+.q div{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--ac);border-radius:8px;padding:12px 14px}
+.q b{display:block;font-size:15px}.q span{font-size:13px;color:var(--mu)}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.panel>svg{width:100%;height:auto;display:block}
+.leaf{cursor:pointer}.leaf rect{transition:.15s}.leaf:hover rect{fill:var(--bg)}
+svg text{font-family:inherit}
+.pm{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start}
+#pl{position:sticky;top:76px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px}
+#pl button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;font:inherit;font-size:14.5px;color:var(--tx);cursor:pointer;align-items:center}
+#pl button:hover{background:var(--bg)}#pl button.on{background:var(--ac);color:#fff}
+#pl i{font-style:normal;font-weight:700;min-width:22px;color:var(--mu)}#pl .on i{color:#fff}
+#pd{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:28px 30px;border-top:5px solid var(--ac)}
+#pd h3{font-size:24px;margin:0 0 4px}.tg{color:var(--mu);margin:0 0 16px}
+.f{font-family:Consolas,Menlo,monospace;font-size:14px;background:var(--bg);border-left:3px solid var(--ac);padding:10px 14px;margin:10px 0 16px;overflow-x:auto}
+.lb{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:16px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.bx{border-radius:10px;padding:14px 16px}.bx h4{margin:0 0 6px;font-size:15px}.bx ul{margin:0;padding-left:18px;font-size:14.5px}.bx li{margin:3px 0}
+.g{background:var(--gd);color:var(--gdt)}.r{background:var(--bad);color:var(--badt)}.n{background:var(--nt);color:var(--ntt);font-size:14.5px}
+.fl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:24px 20px}
+.row,.dn{display:grid;grid-template-columns:150px minmax(300px,440px) 1fr;align-items:center}
+.ph{text-align:right;padding-right:22px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.nd{border:2px solid var(--ac);border-radius:10px;padding:10px 14px;background:var(--card)}
+.nd b{display:block}.nd b span{display:inline-block;background:var(--ac);color:#fff;border-radius:4px;font-size:12px;padding:0 7px;margin-right:8px}.nd p{margin:2px 0 0;font-size:14px;color:var(--mu)}
+.pill{background:var(--ac);color:#fff;border-radius:30px;padding:8px 14px;text-align:center;font-weight:600}.pill.ok{background:var(--gdt)}
+.no{display:flex;align-items:center}.no i{width:44px;height:2px;background:var(--badt)}.no div{background:var(--bad);color:var(--badt);border-radius:8px;padding:8px 12px;font-size:13.5px;max-width:340px}
+.dn div{height:36px;position:relative;grid-column:2}.dn div::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ac)}
+.dn div::after{content:"Yes";position:absolute;left:calc(50% + 10px);top:8px;font-size:12px;font-weight:700;color:var(--gdt)}
+.dn div i{position:absolute;left:calc(50% - 5px);bottom:0;border:5px solid transparent;border-top:8px solid var(--ac);border-bottom:0}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--bd);font-size:14.5px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--bd)}th{background:var(--bg);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+td:nth-child(3){color:var(--gdt)}td:nth-child(4){color:var(--badt)}
+.ft{color:var(--mu);font-size:13px;margin-top:20px}
+@media(max-width:900px){main{padding:18px}header{padding:10px 16px}header nav{margin-left:0;gap:14px}.q{grid-template-columns:1fr 1fr}.pm{grid-template-columns:1fr}#pl{position:static}.two{grid-template-columns:1fr}.row,.dn{grid-template-columns:1fr}.ph{text-align:left;padding:8px 0 2px}.dn div{grid-column:1}.no{margin-top:6px}#pd{padding:18px}}
+
+@media(max-width:900px){.panel{overflow-x:auto}.panel svg{min-width:820px}}
+.tl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0;max-width:780px}
+.tl h3{margin:0 0 8px;font-size:19px}.tl p.s{color:var(--mu);font-size:13.5px;margin:4px 0 8px}
+.tl label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+.tl input[type=number],.tl input[type=text],.tl textarea{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.tl textarea{min-height:100px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mr{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.mr small{display:block;color:var(--mu);font-size:12.5px}
+.dt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--bd)}
+.dt.dg{background:#16a34a}.dt.dy{background:#d97706}.dt.dr{background:#dc2626}
+.big{font-size:28px;font-weight:700}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--bd);margin:0;font-size:15px;color:var(--tx)}
+.ck input{margin-top:4px;width:18px;height:18px}
+.tb{background:var(--ac);color:#fff;border:0;padding:9px 15px;border-radius:8px;font:inherit;cursor:pointer;margin-top:10px}
+.out{margin-top:10px;font-weight:600}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin:8px 0;max-width:900px}
+summary{cursor:pointer;font-weight:600}details p{margin:6px 0 2px;color:var(--mu);font-size:14.5px}
+table.pt td:nth-child(3),table.pt td:nth-child(4){color:var(--tx)}
+</style></head><body>
+<header><b>Fundamental Analysis Guide</b><nav><a href="#map">Mind map</a><a href="#params">Parameters</a><a href="#flow">Flowchart</a><a href="#sheet">Cheat sheet</a><a href="#extras">Extras</a><a href="#banks">Banks</a><a href="#tools">Toolkit</a></nav></header>
+<main>
+<h1>How to pick fundamentally strong stocks in India</h1>
+<p class="lead">Twelve core parameters (plus extra checks, bank metrics and a toolkit), explained in plain words with numbers. Each one answers a simple question about a company. Use the map to see the big picture, the parameter pages to learn each one, and the flowchart to screen a real stock.</p>
+<div class="q">
+<div><b>Is it growing?</b><span>Sales growth, profit and EPS</span></div>
+<div><b>Is it efficient?</b><span>Operating margin, ROE, ROCE</span></div>
+<div><b>Is it safe?</b><span>Debt-to-equity, interest coverage</span></div>
+<div><b>Is the profit real?</b><span>Cash flow, dividend, promoter pledge</span></div>
+<div><b>Is the price fair?</b><span>P/E, P/B, PEG, liquidity</span></div>
+</div>
+
+<h2 id="map">1. Mind map</h2>
+<p class="sec">The centre is the goal. Each coloured branch is one area of the business, and each pill is a parameter. Click a pill to open its page.</p>
+<div class="panel"><svg id="svg" viewBox="0 0 1300 860" role="img" aria-label="Mind map of the 12 parameters"></svg></div>
+
+<h2 id="params">2. The 12 parameters</h2>
+<p class="sec">Choose a parameter on the left. Each page ends with when to consider the stock and when to avoid it.</p>
+<div class="pm"><div id="pl"></div><article id="pd"></article></div>
+
+<h2 id="flow">3. Screening flowchart</h2>
+<p class="sec">Follow the blue line downward. If the answer is No at any step, take the red branch. For banks and NBFCs, skip steps 4, 6 and 7, use only ROE in step 5, and add P/B and asset quality from section 6.</p>
+<div class="fl" id="fl"></div>
+
+<h2 id="sheet">4. Cheat sheet</h2>
+<table id="cs"><tr><th>#</th><th>Parameter</th><th>Consider when</th><th>Avoid when</th></tr></table>
+<h2 id="extras">5. Extra checks and red flags</h2>
+<p class="sec">Do these after a stock passes the core 12. They catch problems that headline numbers hide.</p>
+<details><summary>Free cash flow (FCF)</summary><p>\(\text{FCF} = \text{CFO} - \text{Capex}\). Cash left for dividends, debt repayment or growth. Healthy: positive in most of the last 5 years. Weak: negative for years while borrowing or issuing shares. A heavy-spending phase is fine if returns on the new projects are high.</p></details>
+<details><summary>Working capital: debtor days and inventory days</summary><p>How long customers take to pay and how long stock sits unsold. Healthy: stable or falling. Warning: debtor days rising faster than sales, meaning sales are not turning into cash.</p></details>
+<details><summary>Quality of profit: other income and tax</summary><p>Check \(\dfrac{\text{Other income}}{\text{Profit before tax}}\). If it is above 20–25% (treasury gains, one-offs), earnings are not coming from the core business. A very low or erratic tax rate can mean a temporary benefit.</p></details>
+<details><summary>EV/EBITDA and earnings yield</summary><p>\(\text{EV/EBITDA} = \dfrac{\text{Market cap} + \text{Debt} - \text{Cash}}{\text{EBITDA}}\). It includes debt, so it compares firms with different debt levels fairly.<br>\(\text{Earnings yield} = \dfrac{\text{EPS}}{\text{Price}} \times 100\). Compare it with what an FD or government bond pays you.</p></details>
+<details><summary>Future prospects (the qualitative check)</summary><p>Ask: How does it make money? Does it have an edge (brand, cost advantage, switching costs)? Is the industry growing? Is management honest and sensible with capital? Is it dependent on one customer or one regulation? Sources: annual report (chairman’s letter, risk section), earnings call transcripts, news.</p></details>
+<div class="two"><div class="bx r"><h4>Red flags to scan for</h4><ul><li>Auditor resigns or gives a qualified opinion</li><li>Large related-party transactions</li><li>Contingent liabilities large vs net worth</li><li>Frequent share issues that dilute you</li><li>Regulator, SEBI or tax-agency action</li><li>Promoters selling or pledging more</li><li>Profit up but cash flow and receivables worsen</li></ul></div>
+<div class="bx g"><h4>Good habits</h4><ul><li>Use 5 to 10 years of data, not one year</li><li>Compare with 3 sector peers</li><li>Read the latest annual report and earnings calls</li><li>Write down why you are buying, and your exit plan</li><li>Spread money across several stocks and sectors</li><li>Never rely on tips alone</li></ul></div></div>
+<div class="bx n"><b>Common beginner mistakes.</b> Buying because P/E is low (value trap). Judging on one good year. Ignoring pledge and debt. Chasing small illiquid stocks. Investing money you may need soon. Treating any score, including the one below, as a buy signal.</div>
+
+<h2 id="banks">6. Banks, NBFCs and sectors</h2>
+<p class="sec">Banks lend money for a living, so debt, margins and cash flow work differently. Use these instead. Ranges are rough guides; check current RBI norms and peers.</p>
+<table class="pt"><tr><th>Metric</th><th>What it tells</th><th>Healthy</th><th>Weak</th></tr>
+<tr><td>ROE</td><td>Return on shareholders’ money</td><td>12–18%+, steady</td><td>Below ~10%</td></tr>
+<tr><td>P/B</td><td>Price vs book value</td><td>1–3, backed by high ROE</td><td>High P/B with falling ROE</td></tr>
+<tr><td>NIM</td><td>Spread on lending: \(\dfrac{\text{Interest earned} - \text{Interest paid}}{\text{Avg earning assets}}\)</td><td>~3–4%, stable</td><td>Falling steadily</td></tr>
+<tr><td>GNPA / NNPA</td><td>Bad loans: \(\dfrac{\text{Gross NPA}}{\text{Gross loans}}\)</td><td>GNPA below ~3%, NNPA below ~1%</td><td>Rising for several quarters</td></tr>
+<tr><td>CASA ratio</td><td>Cheap deposits: \(\dfrac{\text{CASA}}{\text{Total deposits}}\)</td><td>Above ~40%</td><td>Falling</td></tr>
+<tr><td>Capital adequacy (CRAR)</td><td>Cushion against losses</td><td>Comfortably above RBI minimum</td><td>Close to the minimum</td></tr>
+<tr><td>Cost-to-income</td><td>Efficiency: \(\dfrac{\text{Operating cost}}{\text{Operating income}}\)</td><td>Below ~50%</td><td>Above ~60%</td></tr>
+<tr><td>Loan growth</td><td>Size of loan book growth</td><td>~12–18%, in line with deposits</td><td>Far above deposit growth</td></tr></table>
+<p class="sec" style="margin-top:10px">For NBFCs also check AUM growth, cost of borrowing and asset-liability mismatch. A higher D/E is normal for them.</p>
+<table class="pt"><tr><th>Sector</th><th>Extra things to watch</th><th>Common trap</th></tr>
+<tr><td>IT services</td><td>USD revenue growth, deal wins, attrition, client concentration</td><td>Demand slowdown</td></tr>
+<tr><td>FMCG</td><td>Volume growth, distribution reach, gross margin</td><td>Very high P/E</td></tr>
+<tr><td>Pharma</td><td>R&amp;D spend, USFDA inspection results, US price erosion</td><td>Regulatory observations</td></tr>
+<tr><td>Auto</td><td>Volumes, market share, EV transition</td><td>Cyclical peaks, commodity costs</td></tr>
+<tr><td>Power / infra</td><td>Order book, receivables from state utilities</td><td>High debt, delayed payments</td></tr>
+<tr><td>Real estate</td><td>Pre-sales, collections, net debt, delivery record</td><td>Lumpy cash flows</td></tr>
+<tr><td>Metals / cement</td><td>Cost per tonne, capacity use, cycle position</td><td>Low P/E at peak profit</td></tr></table>
+
+<h2 id="tools">7. Your toolkit</h2>
+<p class="sec">Hands-on tools: score a real stock, tick through a checklist, write your view on its future, and run quick calculators. Benchmarks match the cheat sheet above. Skip the scorecard for banks and NBFCs.</p>
+<div class="tl"><h3>Scorecard</h3><p class="s">Enter numbers from Screener.in. Leave blanks to skip. Use 5-year figures, not one year.</p>
+<label>Stock name (optional)</label><input type="text" id="sn"><div id="mr"></div>
+<div class="big" id="st">–</div><div class="s" id="sv" style="color:var(--mu);font-size:14px">Fill in a few metrics to see the score.</div></div>
+<div class="tl"><h3>Checklist</h3><p class="s">Saved in this browser.</p><div id="ckl"></div><button class="tb" id="ckr">Reset checklist</button></div>
+<div class="tl"><h3>Future prospects (your notes)</h3><p class="s">The one thing numbers cannot tell you. Write in your own words: How does it make money? What is its edge? Is the industry growing? Is management honest? What could go wrong?</p><textarea id="fp"></textarea></div>
+<div class="tl"><h3>CAGR calculator</h3><p class="s">\(\text{CAGR} = \left(\dfrac{\text{End}}{\text{Start}}\right)^{1/n} - 1\)</p><div class="g2"><div><label>Starting value</label><input type="number" id="c1"></div><div><label>Ending value</label><input type="number" id="c2"></div></div><label>Years</label><input type="number" id="c3"><div class="out" id="co"></div></div>
+<div class="tl"><h3>Intrinsic value (simple)</h3><p class="s">Projects EPS for 10 years, applies an exit P/E, discounts to today. A rough range, not a target.<br>\(\text{Fair value} = \dfrac{\text{EPS} \times (1+g)^{10} \times \text{Exit P/E}}{(1+r)^{10}}\), \(\text{Buy-below} = \text{Fair value} \times (1-\text{MoS})\)</p>
+<div class="g2"><div><label>Current EPS (₹)</label><input type="number" id="v1"></div><div><label>EPS growth % / yr</label><input type="number" id="v2" value="12"></div><div><label>Exit P/E</label><input type="number" id="v3" value="20"></div><div><label>Required return %</label><input type="number" id="v4" value="12"></div><div><label>Margin of safety %</label><input type="number" id="v5" value="25"></div><div><label>Current price (₹)</label><input type="number" id="v6"></div></div>
+<div class="out" id="vo"></div></div>
+<p class="ft">No stock passes everything. Treat this as a scoring sheet. Growth, ROE or ROCE, low debt, real cash flow and low pledge matter most. Benchmarks are rough guides and vary by sector. This is educational material, not investment advice.</p>
+</main>
+<script>
+var P=[
+{id:1,g:"Growth",n:"Sales growth",tag:"Is the business growing?",
+what:"Money earned from selling products or services. Rising sales mean customers want what the company sells.",
+f:"\\(\\text{Growth \\%} = \\dfrac{\\text{New} - \\text{Old}}{\\text{Old}} \\times 100\\)<br>\\(\\text{CAGR} = \\left(\\dfrac{\\text{End}}{\\text{Start}}\\right)^{1/n} - 1\\)",
+ex:"Sales ₹500 cr → ₹1,000 cr in 5 years = about 15% CAGR.",
+good:["5-yr CAGR above 15%","Rising across 10y, 5y, 3y, TTM (momentum)","Steady growth, not one jump"],
+bad:["Growth below inflation (~5–6%)","Slowing: 10y 20% → TTM 8%","Growth from a one-time acquisition or deal","Sales up but profit flat"],
+note:"12% is great for cement, poor for a tech company. Compare with peers.",
+where:"Screener.in: Compounded Sales Growth box (10y, 5y, 3y, TTM)"},
+{id:2,g:"Growth",n:"Profit growth and EPS",tag:"Is profit per share rising?",
+what:"Net profit is what is left for shareholders. EPS is profit per share. Long-run price follows EPS.",
+f:"\\(\\text{EPS} = \\dfrac{\\text{Net profit}}{\\text{Number of shares}}\\)",
+ex:"Profit ₹100 cr → ₹120 cr, but shares 10 cr → 15 cr: EPS falls ₹10 → ₹8. Dilution hurt you.",
+good:["5-yr profit CAGR above 15%","Profit grows faster than sales","EPS rising steadily","Profit from core business"],
+bad:["Profit jump from one-time gain (asset sale)","Erratic: +40%, then −10%","EPS falling while profit rises (dilution)","Profit slower than sales for years"],
+note:"Steady 15% beats erratic 40% / −10%.",
+where:"Screener.in: Compounded Profit Growth box; EPS row in Profit & Loss"},
+{id:3,g:"Profitability",n:"Operating profit margin (OPM)",tag:"How much of each ₹100 is kept?",
+what:"Share of sales left after core running costs, before interest and tax. Shows efficiency and pricing power.",
+f:"\\(\\text{OPM} = \\dfrac{\\text{Operating profit}}{\\text{Sales}} \\times 100\\)",
+ex:"X: ₹250 cr on ₹1,000 cr = 25%. Y: ₹80 cr = 8%. A 5% raw-material jump nearly wipes out Y.",
+good:["Stable or rising margin over 5 years","Above same-sector peers","Margin holds in tough years"],
+bad:["Steady fall while sales rise (buying growth with discounts)","One-year jump from cheap raw material","Very thin margin in a rising-cost business"],
+note:"Typical: IT/FMCG/pharma 18–30%, auto/cement 10–20%, retail 4–8%. Not used for banks. Commodity firms (steel, sugar) swing naturally.",
+where:"Screener.in: OPM % row in Profit & Loss (5–10 years)"},
+{id:4,g:"Returns",n:"ROE (Return on Equity)",tag:"Profit earned on shareholders’ money",
+what:"How well management turns shareholders’ money into more money. Think of it as the deposit rate you earn.",
+f:"\\(\\text{ROE} = \\dfrac{\\text{Net profit}}{\\text{Shareholders’ equity}} \\times 100\\)",
+ex:"Same ₹1,000 cr equity: A earns ₹200 cr (20%), B ₹80 cr (8%). At 20%, equity roughly doubles in 4 years; at 8% it takes 9.",
+good:["Above 15% for 5+ years","Above 20% is excellent","ROE and ROCE both high and close"],
+bad:["Below 10% (an FD gives 6–7%)","ROE high only because of heavy debt (₹150 cr profit on ₹200 cr equity = 75% ROE, with ₹800 cr of debt)","One-year spike from a one-time gain","Tiny equity from accumulated losses"],
+note:"Always read ROE together with debt-to-equity. For banks/NBFCs, 12–18% is good.",
+where:"Screener.in: ROE in top box; Ratios section for history"},
+{id:5,g:"Returns",n:"ROCE (Return on Capital Employed)",tag:"Profit on all money used, debt too",
+what:"Operating profit earned on equity plus debt. Debt cannot inflate it, so it shows the true quality of the business.",
+f:"\\(\\text{ROCE} = \\dfrac{\\text{EBIT}}{\\text{Capital employed}} \\times 100\\)<br>\\(\\text{Capital employed} \\approx \\text{Equity} + \\text{Debt}\\) (Screener uses Total assets − current liabilities)",
+ex:"C (no debt) and D (₹800 cr debt) both earn ₹200 cr EBIT on ₹1,000 cr capital: ROCE 20% each, though D’s ROE looked far higher.",
+good:["Above 15% consistently","Above 20% is excellent","ROCE well above the interest rate paid"],
+bad:["ROCE below the borrowing rate (borrowing destroys value)","Falling for years (new projects earn less)","ROE far above ROCE (leverage doing the work)"],
+note:"Power, infra, telecom: 8–12% can be okay. Not used for banks/NBFCs.",
+where:"Screener.in: ROCE in top box; Ratios section for 10-year trend"},
+{id:6,g:"Safety",n:"Debt-to-equity (D/E)",tag:"How much borrowed vs own money?",
+what:"Debt must be repaid with interest in good and bad years. Low debt survives a bad year.",
+f:"\\(\\text{D/E} = \\dfrac{\\text{Total debt}}{\\text{Shareholders’ equity}}\\)",
+ex:"A: ₹200 cr debt on ₹1,000 cr equity = 0.2. B: ₹2,000 cr = 2.0. If profit halves, B struggles to pay ₹200 cr interest.",
+good:["Below 0.5: very comfortable","0.5–1: acceptable","Zero debt and still growing"],
+bad:["Above 1 (careful), above 2 (risky)","Debt rising for years while profit is flat","Debt growing faster than profit","Large contingent or other hidden liabilities"],
+note:"Banks/NBFCs: D/E of 8–10 is normal, do not use. Power/infra/telecom 1–2 can be normal. IT/FMCG/pharma usually 0–0.3.",
+where:"Screener.in: Debt to equity in top box; Borrowings vs Equity + Reserves in Balance Sheet"},
+{id:7,g:"Safety",n:"Interest coverage ratio (ICR)",tag:"Can profit pay the interest bill?",
+what:"How many times operating profit covers interest. D/E shows how much debt; ICR shows if it is affordable.",
+f:"\\(\\text{ICR} = \\dfrac{\\text{EBIT}}{\\text{Interest expense}}\\)<br>\\(\\text{EBIT} = \\text{Operating profit} - \\text{Depreciation}\\)",
+ex:"A: ₹300 cr ÷ ₹30 cr = 10x. B: ₹300 cr ÷ ₹150 cr = 2x. If profit halves, B can barely pay interest.",
+good:["Above 5x: comfortable","3–5x: acceptable","Low D/E and high ICR together: very safe"],
+bad:["Below 3x: risky","Below 1.5x: danger zone","Below 1x: borrowing just to pay interest","High D/E and low ICR together: avoid","Falling ICR over the years"],
+note:"Cyclical sectors look great at the peak, so check 5–10 years. Not used for banks. Zero interest simply means debt-free.",
+where:"Calculate on Screener.in: (Operating Profit − Depreciation) ÷ Interest row"},
+{id:8,g:"Cash",n:"Cash flow from operations (CFO)",tag:"Is profit real cash?",
+what:"Actual cash the business generates from day-to-day operations. Dividends, repayments and expansion are paid from cash, not from reported profit.",
+f:"\\(\\text{CFO test} = \\dfrac{\\text{CFO}}{\\text{Net profit}}\\) (use the 5-year total)<br>\\(\\text{FCF} = \\text{CFO} - \\text{Capex}\\)",
+ex:"Both report ₹100 cr profit. A collects ₹110 cr cash; B only ₹20 cr (unpaid bills, unsold stock).",
+good:["CFO close to or above net profit (80–100%+)","Positive free cash flow (CFO − capex)","Receivables growing slower than sales"],
+bad:["CFO below 50% of profit for several years","Profit rising but CFO flat or negative (classic warning)","Receivables growing faster than sales","Negative CFO for years, funded by loans or share issues"],
+note:"A growing firm can have low CFO for a year or two while stocking inventory. Not useful for banks/NBFCs.",
+where:"Screener.in: Cash Flows section, Cash from Operating Activity vs Net Profit"},
+{id:9,g:"Valuation",n:"Valuation: P/E, P/B, PEG",tag:"Is the price fair?",
+what:"A great company at a crazy price can still give poor returns. Valuation checks the price, not the business.",
+f:"\\(\\text{P/E} = \\dfrac{\\text{Price}}{\\text{EPS}}\\)<br>\\(\\text{P/B} = \\dfrac{\\text{Price}}{\\text{Book value per share}}\\)<br>\\(\\text{PEG} = \\dfrac{\\text{P/E}}{\\text{Profit growth \\%}}\\)",
+ex:"Price ₹200, EPS ₹10 → P/E 20. X: P/E 30, growth 30% → PEG 1.0. Y: P/E 20, growth 10% → PEG 2.0. X is better value.",
+good:["P/E near or below sector peers and own 5–10 year average","PEG below 1 (cheap), 1–1.5 (fair)","Banks: P/B 1–3 backed by high ROE"],
+bad:["PEG above 2","P/E far above peers without matching growth","Using P/E for loss-making or erratic firms","Low P/E at peak profit of a cyclical (value trap)","Cheap but weak business (value trap)"],
+note:"Nifty 50’s long-run P/E has mostly sat between the high teens and mid-20s; check the current value on the NSE website. Never judge valuation alone.",
+where:"Screener.in: Stock P/E and Book Value in top box; Peer Comparison table; P/E chart"},
+{id:10,g:"Ownership",n:"Promoter holding and pledging",tag:"Do owners have skin in the game?",
+what:"Promoters are founders or the controlling family. Pledging means they borrowed against their shares. If the price falls, lenders can dump the shares and crash the stock.",
+f:"\\(\\text{Holding \\%} = \\dfrac{\\text{Promoter shares}}{\\text{Total shares}} \\times 100\\)<br>\\(\\text{Pledged \\%} = \\dfrac{\\text{Pledged shares}}{\\text{Promoter shares}} \\times 100\\)<br>(check last 8–12 quarters)",
+ex:"Both A and B: 60% holding. A pledge 0%, B pledge 70%. A market fall can trigger forced selling in B.",
+good:["Holding above 50%, stable or rising","Pledge 0%, or below 10%"],
+bad:["Holding falling steadily (e.g. 62% → 53% in a year)","Pledge above 25–30% or rising each quarter","Falling holding plus rising pledge (worst)"],
+note:"Foreign-parent subsidiaries often hold 50–75%, a positive sign. PSUs: government stake is not a usual promoter, judge on other metrics.",
+where:"Screener.in: Shareholding Pattern section; pledged % near top ratios or below the table"},
+{id:11,g:"Cash",n:"Dividend and payout ratio",tag:"Quality signal, side check",
+what:"Part of profit paid to shareholders in cash. A steady record shows profits are real and management is confident.",
+f:"\\(\\text{Yield} = \\dfrac{\\text{DPS}}{\\text{Price}} \\times 100\\)<br>\\(\\text{Payout} = \\dfrac{\\text{DPS}}{\\text{EPS}} \\times 100\\)",
+ex:"EPS ₹20: A pays ₹8 (40%, keeps 60% to grow). B pays ₹19 (95%, little left to reinvest).",
+good:["Consistent for 5+ years","Payout 20–60%","Yield 1–4%, with healthy CFO"],
+bad:["Payout above 80–90% (hard to sustain)","Yield above 6–8% (price crash or cut coming)","Paying dividends while CFO is weak or debt rises","Sudden dividend cut"],
+note:"Low or zero dividend is fine for fast growers with high ROE. Special one-time dividends and PSU dividends are not pure strength signals.",
+where:"Screener.in: Dividend Yield in top box; Dividend Payout % row in Profit & Loss"},
+{id:12,g:"Trading",n:"FII/DII, market cap, liquidity",tag:"Who is buying, how big, easy to trade?",
+what:"Institutions research deeply, so rising stakes are a vote of confidence. Market cap is company size. Liquidity is how easily you enter and exit, vital for swing trading.",
+f:"\\(\\text{Market cap} = \\text{Price} \\times \\text{Shares}\\)<br>\\(\\text{Daily value} = \\text{Avg volume} \\times \\text{Price}\\)",
+ex:"Stock A: 50 lakh shares × ₹200 = ₹100 cr a day, easy exit. Stock B: ₹10 lakh a day; selling ₹5 lakh is half the day’s trading.",
+good:["FII and DII both rising for several quarters","Large or mid cap to start with","Avg daily traded value above ₹10–20 cr"],
+bad:["Institutions exiting for several quarters","FII above 30–40% (panic-exit risk)","Institutional holding below 5% in a big company","Daily value below ₹2–5 cr (you can get trapped)","Small caps as a beginner (can fall 50% quickly)"],
+note:"SEBI: large cap = top 100, mid = 101–250, small = 251+. Cut-offs change every 6 months.",
+where:"Screener.in: Market Cap and Shareholding Pattern; NSE site or broker app for volume"}
+];
+var F=[["Liquid enough?","Daily traded value above ₹10–20 cr, large or mid cap","Reject: you may get trapped when exiting"],
+["Sales growing?","5-yr sales CAGR above 10–15%, steady","Reject or find out why it is slowing"],
+["Profit growing, EPS rising?","Profit CAGR above 15%, from core business","Reject: growth without profit is hollow"],
+["Margins stable?","OPM stable or rising versus peers","Investigate: costs may be eating gains"],
+["ROE / ROCE above 15%?","Consistently for 5+ years","Reject: weak use of capital"],
+["Debt low?","D/E below 1, interest coverage above 5x","Reject: risky in a bad year"],
+["Is profit real cash?","CFO close to or above net profit over 5 years","Reject: profit may be paper only"],
+["Promoter pledge low?","Pledge near 0%, holding stable or rising","Reject: forced-selling risk"],
+["Institutions comfortable?","FII/DII stable or rising","Investigate why big money is leaving"],
+["Valuation fair?","P/E near peers and own history, PEG below 1.5","Wait: good company, wrong price"]];
+var C=[["1","Sales growth","15%+ CAGR (5y), steady","Below 6%, slowing"],["2","Profit / EPS","15%+ CAGR, EPS rising","One-time gains, falling EPS"],["3","OPM","Stable or rising","Falling while sales rise"],["4","ROE","Above 15%","Below 10%, debt-inflated"],["5","ROCE","Above 15%","Below interest rate"],["6","D/E","Below 1","Above 2, rising debt"],["7","Interest coverage","Above 5x","Below 3x"],["8","CFO","≈ net profit","Below 50% for years"],["9","P/E, P/B, PEG","Fair vs peers, PEG below 1.5","PEG above 2, value traps"],["10","Promoter","Above 50%, pledge ~0%","Pledge above 25%, falling holding"],["11","Dividend","Steady, payout below 60%","Yield above 8%, sudden cut"],["12","FII/DII, cap, liquidity","Rising, large/mid, ₹10–20 cr+/day","Exiting, illiquid, small cap"]];
+var G=["Growth","Profitability","Returns","Safety","Cash","Valuation","Ownership","Trading"];
+var COL=["#2f6fb5","#0f8b8d","#6a4fb3","#c0572b","#2e7d4f","#b8860b","#a63a6b","#4a5568"];
+var L={1:"Sales growth",2:"Profit and EPS",3:"Operating margin",4:"ROE",5:"ROCE",6:"Debt-to-equity",7:"Interest coverage",8:"Cash flow (CFO)",9:"P/E, P/B, PEG",10:"Promoter holding",11:"Dividend",12:"FII/DII, liquidity"};
+var cx=650,cy=430,ln="",nd="";
+G.forEach(function(g,i){var a=(-67.5+45*i)*Math.PI/180,c=COL[i],it=P.filter(function(p){return p.g==g}),bx=cx+190*Math.cos(a),by=cy+190*Math.sin(a);
+ln+='<line x1="'+cx+'" y1="'+cy+'" x2="'+bx+'" y2="'+by+'" stroke="'+c+'" stroke-width="4"/>';
+nd+='<rect x="'+(bx-68)+'" y="'+(by-18)+'" width="136" height="36" rx="18" fill="'+c+'"/><text x="'+bx+'" y="'+(by+5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">'+g+'</text>';
+it.forEach(function(p,k){var b=a+(it.length==1?0:(k?1:-1)*15*Math.PI/180),lx=cx+370*Math.cos(b),ly=cy+370*Math.sin(b);
+ln+='<line x1="'+bx+'" y1="'+by+'" x2="'+lx+'" y2="'+ly+'" stroke="'+c+'" stroke-width="2"/>';
+nd+='<g class="leaf" onclick="show('+p.id+',1)"><rect x="'+(lx-88)+'" y="'+(ly-17)+'" width="176" height="34" rx="17" fill="var(--card)" stroke="'+c+'" stroke-width="2"/><text x="'+lx+'" y="'+(ly+5)+'" text-anchor="middle" font-size="14" fill="var(--tx)">'+p.id+". "+L[p.id]+'</text></g>'})});
+nd+='<circle cx="'+cx+'" cy="'+cy+'" r="74" fill="var(--ac)"/><text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Fundamentally</text><text x="'+cx+'" y="'+(cy+18)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">strong stock</text>';
+document.getElementById("svg").innerHTML=ln+nd;
+function ul(a){return "<ul>"+a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"}
+document.getElementById("pl").innerHTML=P.map(function(p){return '<button id="b'+p.id+'" onclick="show('+p.id+')"><i>'+p.id+'</i>'+L[p.id]+'</button>'}).join("");
+function show(i,sc){var p=P.filter(function(x){return x.id==i})[0];
+P.forEach(function(x){document.getElementById("b"+x.id).className=x.id==i?"on":""});
+var d=document.getElementById("pd");d.style.borderTopColor=COL[G.indexOf(p.g)];
+d.innerHTML='<h3>'+p.id+'. '+p.n+'</h3><p class="tg">'+p.tag+'</p><div class="lb">What it is</div><p>'+p.what+'</p><div class="lb">Formula</div><div class="f">'+p.f+'</div><div class="lb">Example with numbers</div><p>'+p.ex+'</p><div class="two"><div class="bx g"><h4>Consider the stock when</h4>'+ul(p.good)+'</div><div class="bx r"><h4>Avoid the stock when</h4>'+ul(p.bad)+'</div></div><div class="bx n"><b>Sector note.</b> '+p.note+'</div><div class="lb">Where to check</div><p>'+p.where+'</p>';
+if(sc)document.getElementById("params").scrollIntoView({behavior:"smooth"})}
+show(1);
+var PH=["Tradability","Growth","Growth","Efficiency","Returns","Safety","Cash","Ownership","Ownership","Price"];
+document.getElementById("fl").innerHTML='<div class="row"><span></span><div class="pill">Stock idea</div></div><div class="dn"><div><i></i></div></div>'+F.map(function(s,i){return '<div class="row"><div class="ph">'+PH[i]+'</div><div class="nd"><b><span>'+(i+1)+'</span>'+s[0]+'</b><p>'+s[1]+'</p></div><div class="no"><i></i><div><b>No:</b> '+s[2]+'</div></div></div><div class="dn"><div><i></i></div></div>'}).join("")+'<div class="row"><span></span><div class="pill ok">Shortlist: now study the chart for entry timing</div></div>';
+var t=document.getElementById("cs");C.forEach(function(r){var tr=document.createElement("tr");r.forEach(function(c){var td=document.createElement("td");td.textContent=c;tr.appendChild(td)});t.appendChild(tr)});
+</script><script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var os=window.show;window.show=function(i,s){os(i,s);try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([$("pd")])}catch(e){}};
+var M=[["Sales CAGR 5y %","Above 15 good, below 6 weak","high",15,6],["Profit CAGR 5y %","Above 15 good","high",15,8],
+["ROE %","Above 15 good, below 10 weak","high",15,10],["ROCE %","Above 15 good","high",15,10],
+["Debt / Equity","Up to 1 fine, above 2 risky","low",1,2],["Interest coverage (x)","Above 5 safe, below 3 risky. Blank if no debt","high",5,3],
+["CFO ÷ net profit (5y total)","Near 1 or more is real profit","high",0.8,0.5],["PEG","Below 1.5 fair, above 2 expensive","low",1.5,2],
+["FCF positive years (of last 5)","4–5 good, below 3 weak","high",4,3],["Other income % of PBT","Below 10 clean, above 25 risky","low",10,25],
+["Promoter holding %","Above 50 and stable","high",50,30],["Promoter pledge %","Below 10 good, above 25 risky","low",10,25],
+["Avg daily traded value (₹ cr)","Above 10 easy exit, below 2 risky","high",10,2]];
+var mr=$("mr");
+M.forEach(function(m,i){var d=document.createElement("div");d.className="mr";
+d.innerHTML='<div><span class="dt" id="dt'+i+'"></span>'+m[0]+'<small>'+m[1]+'</small></div><input type="number" step="any" id="mi'+i+'">';mr.appendChild(d);d.querySelector("input").oninput=sc});
+function sc(){var p=0,n=0;M.forEach(function(m,i){var v=$("mi"+i).value,d=$("dt"+i);d.className="dt";if(v==="")return;v=parseFloat(v);if(isNaN(v))return;
+var c=m[2]==="high"?(v>=m[3]?"dg":v>=m[4]?"dy":"dr"):(v<=m[3]?"dg":v<=m[4]?"dy":"dr");d.className="dt "+c;n++;p+=c==="dg"?2:c==="dy"?1:0});
+if(!n){$("st").textContent="–";$("sv").textContent="Fill in a few metrics to see the score.";return}
+var pc=Math.round(p/(n*2)*100),nm=$("sn").value.trim();$("st").textContent=pc+"% ("+n+" of "+M.length+" metrics)";
+$("sv").textContent=(nm?nm+": ":"")+(pc>=70?"Strong on these metrics. Now check valuation and the story.":pc>=45?"Mixed. Look closely at the red items.":"Weak on most metrics. Understand why before going further.")}
+$("sn").oninput=sc;
+var S=["Business is simple enough to explain in two lines","Industry is growing or stable","Sales and profit growing steadily for 5+ years","ROE / ROCE consistently above 15%","Debt is low and interest easily covered","Operating cash flow supports profit, and free cash flow is positive in most years","Promoter holding stable, little or no pledge","Institutions (FII/DII) not exiting","Management track record is clean, and I scanned for red flags (auditor, related-party deals, contingent liabilities, regulator action)","Valuation is fair vs peers and own history","Future prospects written down in my notes","Buy price and position size decided before buying"];
+var dn={};try{dn=JSON.parse(localStorage.getItem("fk")||"{}")}catch(e){}
+function sv(){try{localStorage.setItem("fk",JSON.stringify(dn))}catch(e){}}
+function dc(){var c=$("ckl");c.innerHTML="";S.forEach(function(s,i){var l=document.createElement("label");l.className="ck";var b=document.createElement("input");b.type="checkbox";b.checked=!!dn[i];b.onchange=function(){dn[i]=b.checked;sv()};l.appendChild(b);l.appendChild(document.createTextNode(s));c.appendChild(l)})}
+$("ckr").onclick=function(){dn={};sv();dc()};dc();
+try{$("fp").value=localStorage.getItem("fn")||""}catch(e){}
+$("fp").oninput=function(){try{localStorage.setItem("fn",$("fp").value)}catch(e){}};
+var f=function(i){return parseFloat($(i).value)};
+function cg(){var a=f("c1"),b=f("c2"),y=f("c3");$("co").textContent=(a>0&&b>0&&y>0)?"CAGR: "+((Math.pow(b/a,1/y)-1)*100).toFixed(2)+"% per year":""}
+["c1","c2","c3"].forEach(function(i){$(i).oninput=cg});
+function iv(){var e=f("v1"),g=f("v2")/100,pe=f("v3"),r=f("v4")/100,ms=f("v5")/100,p=f("v6"),o=$("vo");
+if(!(e>0)||isNaN(g)||!(pe>0)||!(r>0)){o.textContent="";return}
+var fv=e*Math.pow(1+g,10)*pe/Math.pow(1+r,10),by=fv*(1-(isNaN(ms)?0:ms)),s="Fair value ≈ ₹"+fv.toFixed(0)+". Buy-below ≈ ₹"+by.toFixed(0)+".";
+if(p>0)s+=p<=by?" Price is under your buy-below level.":p<=fv?" Under fair value but above your safety margin.":" Price is above this fair value estimate.";o.textContent=s}
+["v1","v2","v3","v4","v5","v6"].forEach(function(i){$(i).oninput=iv});
+})();
+</script></body></html>
